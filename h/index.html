@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Same tiles. Your turn. | One Away</title>
+<meta name="description" content="A friend dealt you this hand of American mahjong. Turn the tiles over and see what you got.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2c426b">
+<link rel="icon" href="../img/icon.png">
+
+<meta property="og:type" content="website"><meta property="og:title" content="Same tiles. Your turn."><meta property="og:description" content="A hand of American mahjong, dealt to you by a friend."><meta property="og:image" content="https://ouzhantrk98.github.io/oneaway/h/link.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://ouzhantrk98.github.io/oneaway/h/"><meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --face: #f0eadc; --back: #ffc72c; --ink: #14285e; --u: 1vh; --slab: Rockwell, "Rockwell Nova", "Roboto Slab", "Zilla Slab", Georgia, serif; --t: min(12.4vw, 58px, calc(var(--u) * 7.1)); --j: min(42vw, calc(var(--u) * 25), 230px); }
+  @supports (height: 1svh) { :root { --u: 1svh; } }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body { background: #2c426b url(table.jpg) center top / cover no-repeat; color: #fff; font: 700 18px/1.2 var(--slab); -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
+  main { min-height: calc(var(--u) * 100); display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: calc(var(--u) * 1.6); padding: calc(var(--u) * 2.4 + env(safe-area-inset-top, 0px)) 12px calc(var(--u) * 2 + env(safe-area-inset-bottom, 0px)); }
+  .shade { position: absolute; top: 0; left: 0; right: 0; height: calc(var(--u) * 27); background: linear-gradient(rgba(0, 0, 0, .6), rgba(0, 0, 0, .36) 60%, transparent); pointer-events: none; }
+  header { position: relative; text-align: center; text-shadow: 0 1px 12px rgba(0, 0, 0, .6); height: calc(var(--u) * 19); display: flex; flex-direction: column; justify-content: center; }
+  h1 { font-size: clamp(30px, 9.6vw, 54px); line-height: 1.04; text-wrap: balance; }
+  header p { font-weight: 400; font-size: clamp(17px, 4.7vw, 23px); margin-top: 7px; text-wrap: balance; }
+  .joker { position: relative; width: var(--j); height: calc(var(--j) * 1.36); border-radius: 13%/9.6%; background: linear-gradient(160deg, #fbf6ea, var(--face) 55%, #e2dbc9); box-shadow: 0 3px 0 #d9d1bd, 0 6px 0 #d9d1bd, 0 15px 0 #e7ae13, 0 34px 34px rgba(6, 14, 34, .5); transform: rotate(-4deg); animation: sway 5s ease-in-out infinite alternate; }
+  .joker i { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: url(tiles.webp) 87.5% 100% / 900% 500%; }
+  .joker b { position: absolute; top: 34.5%; left: 0; right: 0; text-align: center; font-size: calc(var(--j) * .29); line-height: 1; color: #1b5be0; letter-spacing: -.01em; }
+  .joker b.three { font-size: calc(var(--j) * .19); top: 38%; }
+  @keyframes sway { to { transform: rotate(3deg) translateY(-5px); } }
+  .rack { width: calc(var(--t) * 7.46); max-width: 100%; }
+  .shelf { display: flex; gap: calc(var(--t) * .045); padding: 0 calc(var(--t) * .1) calc(var(--t) * .2); background: linear-gradient(transparent 46%, #8a5a2f 46%, #a9733f 88%, #d9a868 88%); border-radius: 0 0 5px 5px; }
+  .shelf + .shelf { margin-top: calc(var(--t) * .1); }
+  .rack { filter: drop-shadow(0 12px 14px rgba(5, 12, 30, .45)); }
+  button.tile { all: unset; width: var(--t); height: calc(var(--t) * 1.36); cursor: pointer; flex: none; }
+  button.tile span { display: block; position: relative; width: 100%; height: 100%; transition: transform .18s; }
+  button.tile.turn span { animation: turn .34s ease-in-out; }
+  button.tile.lift span { transform: translateY(-24%); }
+  @keyframes turn { 50% { transform: scaleX(.02) translateY(-9%); } }
+  button.tile:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 12%; }
+  .f, .b { position: absolute; top: 0; right: 0; bottom: 0; left: 0; border-radius: 13%/9.6%; }
+  .f { background: linear-gradient(#fbf6ea, var(--face) 40%, #e6dfcd); box-shadow: inset 0 -3px 0 #d6cdb8, inset 0 1.5px 0 #fff; }
+  .f::after { content: ""; position: absolute; top: 3%; left: 4%; right: 4%; bottom: 5%; background: url(tiles.webp) var(--x) var(--y) / 900% 500%; }
+  .b { background: radial-gradient(circle at 50% 46%, #e9b10e 0 9%, transparent 10%), linear-gradient(#ffd755, var(--back) 45%, #e9ac10); box-shadow: inset 0 0 0 2px rgba(190, 130, 0, .35), inset 0 0 0 5px transparent, inset 0 -3px 0 #c98f07; }
+  .b::after { content: ""; position: absolute; top: 11%; right: 11%; bottom: 11%; left: 11%; border: 1.5px solid rgba(170, 112, 0, .5); border-radius: 12%/9%; }
+  .up .b, .f { visibility: hidden; }
+  .up .f { visibility: visible; }
+  footer { display: flex; flex-direction: column; align-items: center; gap: 13px; min-height: 124px; }
+  .go { all: unset; font: 700 min(23px, 6vw)/1 var(--slab); color: var(--ink); background: linear-gradient(#fbf6ea, var(--face)); padding: 18px 34px 19px; border-radius: 17px; box-shadow: 0 7px 0 #e7ae13, 0 18px 26px rgba(4, 10, 26, .5); cursor: pointer; text-align: center; }
+  .go:active { transform: translateY(5px); box-shadow: 0 2px 0 #e7ae13; }
+  .go:focus-visible { outline: 4px solid #fff; outline-offset: 5px; }
+  .go.wait { cursor: default; }
+  .small { color: #fff; font-weight: 400; font-size: 17px; text-shadow: 0 1px 8px rgba(0, 0, 0, .7); text-underline-offset: 3px; min-height: 22px; }
+  [hidden] { display: none !important; }
+  @media (max-aspect-ratio: 3/4) and (max-height: 600px) { :root { --j: calc(var(--u) * 21); } }
+  @media (min-width: 700px) { body { background-image: url(table-l.jpg); } h1 { font-size: 58px; } }
+  @media (max-height: 520px) and (orientation: landscape) { .joker { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .joker, button.tile.turn span { animation: none; } button.tile span { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="shade"></div>
+  <header aria-live="polite"><h1 id="h"></h1><p id="p"></p></header>
+  <div class="joker" aria-hidden="true"><i id="face"></i><b id="by"></b></div>
+  <div class="rack" id="rack"></div>
+  <footer>
+    <button class="go" id="turn">Turn them over</button>
+    <span class="go wait" id="go" hidden>Soon on the App Store</span>
+    <a class="small" id="have">I have the app. Open this hand.</a>
+  </footer>
+</main>
+<script src="hand.js"></script>
+<script>
+  const $ = i => document.getElementById(i), code = location.hash.slice(1), x = Hand.read(code);
+  if (!x) location.replace('../'); else {
+    const [h, p] = Hand.words(x), t = Hand.tiles(x), jokers = t.filter(i => i >= 144).length, name = Hand.name;
+    $('h').textContent = h; $('p').textContent = p; $('have').href = 'oneaway://h/' + code;
+    $('by').textContent = x.by; if (x.by.length === 3) $('by').className = 'three'; if (!x.by) $('face').style.backgroundPosition = Hand.at(42);
+    const all = t.map((id, i) => { const b = document.createElement('button'), at = Hand.at(Hand.cell(id)).split(' '); b.className = 'tile'; b.setAttribute('aria-label', 'Tile ' + (i + 1) + ', face down'); b.innerHTML = '<span><i class="f"></i><i class="b"></i></span>'; b.style.setProperty('--x', at[0]); b.style.setProperty('--y', at[1]); return b; });
+    for (const part of [all.slice(0, 7), all.slice(7)]) { const s = document.createElement('div'); s.className = 'shelf'; s.append(...part); $('rack').append(s); }
+    let open = false;
+    const turn = () => {
+      if (open) return; open = true; $('turn').disabled = true; const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      all.forEach((b, i) => { setTimeout(() => b.classList.add('turn'), quick ? 0 : i * 110); setTimeout(() => { b.classList.add('up'); b.setAttribute('aria-label', name(t[i])); }, quick ? 0 : 170 + i * 110); });
+      setTimeout(() => { $('h').textContent = ['Your hand.', 'A joker!', 'Two jokers!', 'Three jokers!!', 'Four jokers!!!'][Math.min(4, jokers)]; $('p').textContent = 'Which three would you pass?'; $('turn').hidden = true; $('go').hidden = false; }, quick ? 50 : 60 + all.length * 110 + 350);
+    };
+    $('turn').onclick = turn;
+    all.forEach((b, i) => b.onclick = () => { if (!open) return turn(); if (!b.classList.contains('up') || t[i] >= 144) return; const up = all.filter(q => q.classList.contains('lift')); if (!b.classList.contains('lift') && up.length === 3) up[0].classList.remove('lift'); b.classList.toggle('lift'); });
+  }
+</script>
+</body>
+</html>
